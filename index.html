@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>SVU English Placement Test — Practice (50 Questions)</title>
+<title>SVU English Placement Test — Practice</title>
 <style>
   :root{
     --navy: #1e3a5f;
@@ -28,6 +28,27 @@
     --font: "Segoe UI", Tahoma, Geneva, Verdana, "Helvetica Neue", Arial, sans-serif;
   }
 
+  [data-theme="dark"]{
+    --navy: #0f1f33;
+    --navy-deep: #0a1526;
+    --navy-light: #1a3050;
+    --gold: #f4a261;
+    --gold-deep: #dd8a42;
+    --teal: #2a9d8f;
+    --teal-deep: #218074;
+    --rose: #e76f51;
+    --rose-deep: #cf5a3d;
+    --warn: #f77f00;
+    --bg: #0d1117;
+    --paper: #161b22;
+    --ink: #c9d1d9;
+    --ink-soft: #8b949e;
+    --line: #30363d;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
+    --shadow-md: 0 6px 18px rgba(0,0,0,.4);
+    --shadow-lg: 0 18px 40px rgba(0,0,0,.5);
+  }
+
   *,*::before,*::after{ box-sizing:border-box; }
   html,body{ height:100%; }
   body{
@@ -39,6 +60,10 @@
     display:flex;
     flex-direction:column;
     min-height:100dvh;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
   }
   img,svg{ display:block; max-width:100%; }
   button{ font-family:inherit; }
@@ -90,6 +115,27 @@
   .btn-danger{ background:var(--rose); color:#fff; }
   .btn-danger:hover{ background:var(--rose-deep); }
   .btn-sm{ padding:9px 16px; font-size:.85rem; border-radius:8px; }
+
+  .theme-toggle{
+    position:fixed;
+    top:14px;
+    right:14px;
+    z-index:100;
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    color:var(--ink);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    font-size:1.3rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:var(--shadow-sm);
+    transition:all .2s ease;
+  }
+  .theme-toggle:hover{ transform:scale(1.1); box-shadow:var(--shadow-md); }
 
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
   @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
@@ -164,6 +210,23 @@
   }
   .hero-notes strong{ color:#fff; }
   .hero-notes ul{ margin:8px 0 0; padding-inline-start:20px; }
+
+  .exam-select-btns{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    align-items:center;
+    margin-top:10px;
+  }
+  .exam-select-btns .btn{
+    width:100%;
+    max-width:340px;
+    justify-content:center;
+    font-size:1.05rem;
+    padding:16px 28px;
+  }
+  #exam2-btn{ background:var(--teal); color:#fff; }
+  #exam2-btn:hover{ background:var(--teal-deep); }
 
   .topbar{
     position:sticky; top:0; z-index:20;
@@ -434,7 +497,7 @@
   }
   .modal-back.open{ display:flex; }
   .modal{
-    background:#fff;
+    background:var(--paper);
     border-radius:var(--radius);
     max-width:400px; width:100%;
     padding:26px 24px;
@@ -534,6 +597,7 @@
     .qgrid{ grid-template-columns:repeat(5, 1fr); }
     .hero-notes{ font-size:.85rem; }
     .footer-inner{ flex-direction:column; text-align:center; }
+    .theme-toggle{ top:10px; right:10px; width:38px; height:38px; font-size:1.1rem; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -543,16 +607,18 @@
 </head>
 <body>
 
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
 <section id="start-screen" class="screen active">
   <div class="hero">
     <div class="hero-card">
       <div class="eyebrow">Syrian Virtual University</div>
       <div class="hero-emblem">📘</div>
       <h1>SVU English Placement Test</h1>
-      <p class="sub">Free Practice Test — 50 Questions</p>
+      <p class="sub">Free Practice Test</p>
 
       <div class="stat-row">
-        <span class="stat-pill">📝 50 Questions</span>
+        <span class="stat-pill">📝 Multiple Exams</span>
         <span class="stat-pill">⏱ 60 Minutes</span>
         <span class="stat-pill">🎓 100% Free</span>
       </div>
@@ -560,6 +626,7 @@
       <div class="hero-notes">
         <strong>Before you start:</strong>
         <ul>
+          <li>Choose between <strong>Exam 1</strong> (50 questions) or <strong>Exam 2</strong> (47 questions).</li>
           <li>You'll have <strong>60 minutes</strong> — the test auto-submits when time runs out.</li>
           <li>Answer, flag, and revisit questions freely using the question map.</li>
           <li>Nothing is saved — refreshing the page resets the test.</li>
@@ -571,10 +638,29 @@
     </div>
   </div>
 </section>
+
+<section id="exam-select-screen" class="screen">
+  <div class="hero">
+    <div class="hero-card">
+      <div class="eyebrow">Syrian Virtual University</div>
+      <div class="hero-emblem">📚</div>
+      <h1>Choose Your Exam</h1>
+      <p class="sub">Select the practice test you want to take</p>
+
+      <div class="exam-select-btns">
+        <button class="btn btn-primary" id="exam1-btn">📘 Exam 1 — 50 Questions</button>
+        <button class="btn btn-primary" id="exam2-btn">📗 Exam 2 — 47 Questions</button>
+      </div>
+
+      <button class="btn btn-ghost" id="back-to-start" style="margin-top:20px; color:#c9d6e8;">← Back</button>
+    </div>
+  </div>
+</section>
+
 <section id="quiz-screen" class="screen">
   <div class="topbar">
     <div class="topbar-inner">
-      <div class="qcounter">Question <span id="qcurrent">1</span> of 50</div>
+      <div class="qcounter">Question <span id="qcurrent">1</span> of <span id="qtotal">50</span></div>
       <div class="topbar-actions">
         <div class="timer" id="timer">⏱ <span id="timer-text">60:00</span></div>
         <button class="map-btn" id="open-map-btn">☰ Map</button>
@@ -666,7 +752,7 @@
 (function(){
   "use strict";
 
-  const questions = [
+  const questions1 = [
     {q:"She ____ to school every day.", options:["go","goes","going"], answer:"goes"},
     {q:"If I ____ you, I would study harder.", options:["am","were","was"], answer:"were"},
     {q:"They ____ dinner when I arrived.", options:["had","were having","have"], answer:"were having"},
@@ -719,23 +805,79 @@
     {q:"She suggested ____ early.", options:["leave","leaving","to leave"], answer:"leaving"}
   ];
 
-  const TOTAL = questions.length;
+  const questions2 = [
+    {q:"The new line of trains ______ all the suburbs to the city center.", options:["Refer","Connect","Conduct","Conclude"], answer:"Connect"},
+    {q:"The legend has been ______ down from generation to generation.", options:["Banded","Branded","Handed","Hanged"], answer:"Handed"},
+    {q:"The post office? Well, walk ______ this road for about half a kilometre and it is on your left.", options:["Along","Under","Over","Cross"], answer:"Along"},
+    {q:"The ______ of the forest will result in the ______ of many species.", options:["Destructing / disappearance","Destruction / disappear","Destruction / disappearance","Destruct / disappear"], answer:"Destruction / disappearance"},
+    {q:"I do not like ______.", options:["To take my photograph","Take photograph of myself","Having my photograph taken","My photograph been taken"], answer:"Having my photograph taken"},
+    {q:"I made him ______ what I had told him.", options:["Repeat","That he repeated","To repeat","Repeating"], answer:"Repeat"},
+    {q:"He ______ live in the country than in the city.", options:["Had better","Prefers","Would rather","Likes better to"], answer:"Would rather"},
+    {q:"My kitchen is very old. I am going to ______ it.", options:["Modernize","Paint","New","Clean"], answer:"Modernize"},
+    {q:"I am afraid I do not know where he lives. I wish I ______.", options:["Do","Did","Were","Had known"], answer:"Did"},
+    {q:"A big crowd of demonstrators was ______ cuts in health spending.", options:["Protesting against","Provoking","Protesting for","Refusing to"], answer:"Protesting against"},
+    {q:"Mike spent several years as a(n) ______ to a master-builder, so that he might learn the trade.", options:["Apprentice","Applicant","Learner","Student"], answer:"Apprentice"},
+    {q:"My chest hurts ______ I breathe, do you think I got Covid?", options:["Wherever","Whenever","Whoever","Whatever"], answer:"Whenever"},
+    {q:"What do you do?", options:["Am from Italy","Am a student","Am fine thank you"], answer:"Am a student"},
+    {q:"We do not have ______ butter.", options:["A","Any","Got"], answer:"Any"},
+    {q:"That is the dog ______.", options:["After which we have been looking","What we have been looking after","We have been looking after","We have been taking care"], answer:"We have been looking after"},
+    {q:"She ______ her father.", options:["Remembers me","Reminds me of","Remembers me of","Reminds me"], answer:"Reminds me of"},
+    {q:"The incident has been witnessed by a number of ______.", options:["passer-bys","Passer-by","Passers-bys","Passers-by"], answer:"Passers-by"},
+    {q:"______ Name is Mary.", options:["Me","I","My"], answer:"My"},
+    {q:"How long is it? The ______ must be very exact.", options:["Side","Area","Measurement","Longing"], answer:"Measurement"},
+    {q:"The boss listened to them with great patience ______ he was obviously infuriated.", options:["However","Consequently","In spite of","Though"], answer:"Though"},
+    {q:"What about 6 o'clock? Will that time ______ you?", options:["Suit","Match","Agree","Approve"], answer:"Suit"},
+    {q:"How he manages to keep going with all this is ______ me.", options:["Beneath","Beyond","Below","Beside"], answer:"Beyond"},
+    {q:"I am afraid this car does not have enough ______ to get up that hill. We will have to walk up.", options:["Motor","Charge","Engine","Power"], answer:"Power"},
+    {q:"Have you ______ a car?", options:["Have","Ant","Got"], answer:"Got"},
+    {q:"If you were a more ______ person, you would not have left me waiting for you in the rain for an hour.", options:["Kind","Considerate","Polite","Humorous"], answer:"Considerate"},
+    {q:"Her condition is improving ______.", options:["Steadly","Steady","Steadily","Steadiness"], answer:"Steadily"},
+    {q:"Put on your raincoat ______ it rains.", options:["Because","In any case","In case","For"], answer:"In case"},
+    {q:"The patient was ______ examined by three of the best doctors in our hospital.", options:["Thoroughly","Fondly","Shyly","Utter"], answer:"Thoroughly"},
+    {q:"It is very difficult to ______ this machine.", options:["Make","Operate","Work","Do"], answer:"Operate"},
+    {q:"It is highly unlikely to raise income ______ in an election year.", options:["Tax","Payment","Price","Salary"], answer:"Tax"},
+    {q:"I did not buy the sweater because it was not ______.", options:["Washed","Washing","Washer","Washable"], answer:"Washable"},
+    {q:"The poet had written several ______ before completing the final version.", options:["Originals","Novels","Drafts","Rehearsals"], answer:"Drafts"},
+    {q:"His uncle owns four computer companies and lives in a big ______ out in the country.", options:["Bungalow","Hut","Apartment","Mansion"], answer:"Mansion"},
+    {q:"My boss needs my ______ on the paper.", options:["Acceptation","Mark","Signature","Refuse"], answer:"Signature"},
+    {q:"Do you like the red ______?", options:["One","It","That"], answer:"One"},
+    {q:"They do not get on well. They are having a(n) ______ now.", options:["Fighting","War","Argument","Talking"], answer:"Argument"},
+    {q:"The new job will provide you with ______ experience. It is so helpful for your future as a programmer.", options:["Praiseworthy","Invaluable","Admirable","Merit"], answer:"Invaluable"},
+    {q:"It is quite ______ that they have already made up their mind about the project.", options:["Probable","Opportunity","Chance","Possibility"], answer:"Probable"},
+    {q:"The bridge ______ into the river without any warning. Lots of people were injured.", options:["Submerged","Collapsed","Relapsed","Degenerated"], answer:"Collapsed"},
+    {q:"Children would rather ______.", options:["To play than to study","Play than study","Playing than studying","To play than studying"], answer:"Play than study"},
+    {q:"If you don't like the soup, why don't you ______ to the waiter and he can bring another one?", options:["Protest","Criticise","Complain","Consult"], answer:"Complain"},
+    {q:"The weather changed ______. It suddenly started to rain.", options:["Unexpected","Expectedly","Unexpectedly","Unexpectancy"], answer:"Unexpectedly"},
+    {q:"I do not know how we are going to get to the airport. We will have to ______ for a taxi to come.", options:["Arrange","Plan","Hire","Book"], answer:"Hire"},
+    {q:"A funeral can ______ the feelings of regret and loss for the relatives.", options:["Amplify","Extend","Develop","Exaggerate"], answer:"Amplify"},
+    {q:"Peter ______ at six in the morning.", options:["Gets up","Goes","Goes up"], answer:"Gets up"},
+    {q:"He was left alone in the hospital, with ______ to take care of him.", options:["No one","Not one","Anyone","Someone"], answer:"No one"},
+    {q:"The company did not have any ______ opening shops in Paris and Marseilles so they closed after only three months.", options:["Profit","Winnings","Victory","Success"], answer:"Success"}
+  ];
+
+  let currentQuestions = [];
+  let TOTAL = 0;
   const DURATION = 60 * 60;
   const RING_CIRCUMFERENCE = 339.3;
   let current = 0;
-  let userAnswers = new Array(TOTAL).fill(null);
-  let flagged = new Array(TOTAL).fill(false);
+  let userAnswers = [];
+  let flagged = [];
   let timeLeft = DURATION;
   let timerId = null;
   let timerRunning = false;
 
   const $ = (id) => document.getElementById(id);
   const startScreen = $("start-screen");
+  const examSelectScreen = $("exam-select-screen");
   const quizScreen = $("quiz-screen");
   const resultsScreen = $("results-screen");
 
   const startBtn = $("start-btn");
+  const exam1Btn = $("exam1-btn");
+  const exam2Btn = $("exam2-btn");
+  const backToStartBtn = $("back-to-start");
   const qcurrentEl = $("qcurrent");
+  const qtotalEl = $("qtotal");
   const qnumBadge = $("qnum-badge");
   const qtextEl = $("qtext");
   const optionsEl = $("options");
@@ -767,6 +909,36 @@
   const resultsMsg = $("results-msg");
   const reviewList = $("review-list");
   const restartBtn = $("restart-btn");
+  const themeToggle = $("theme-toggle");
+  const htmlEl = document.documentElement;
+
+  const savedTheme = localStorage.getItem("svu-theme") || "light";
+  htmlEl.setAttribute("data-theme", savedTheme);
+  themeToggle.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+  themeToggle.addEventListener("click", () => {
+    const current = htmlEl.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    htmlEl.setAttribute("data-theme", next);
+    themeToggle.textContent = next === "dark" ? "☀️" : "🌙";
+    localStorage.setItem("svu-theme", next);
+  });
+
+  function enableProtection(){
+    document.addEventListener('copy', (e) => { e.preventDefault(); return false; });
+    document.addEventListener('cut', (e) => { e.preventDefault(); return false; });
+    document.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+    document.addEventListener('selectstart', (e) => { e.preventDefault(); return false; });
+    document.addEventListener('dragstart', (e) => { e.preventDefault(); return false; });
+    document.onkeydown = function(e) {
+      if(e.ctrlKey && (e.key === 'c' || e.key === 'a' || e.key === 's' || e.key === 'u' || e.key === 'p')) {
+        e.preventDefault(); return false;
+      }
+      if(e.key === 'F12') { e.preventDefault(); return false; }
+      if(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) {
+        e.preventDefault(); return false;
+      }
+    };
+  }
 
   function buildGrid(){
     qgrid.innerHTML = "";
@@ -783,10 +955,9 @@
       qgrid.appendChild(cell);
     }
   }
-  buildGrid();
 
   function showScreen(el){
-    [startScreen, quizScreen, resultsScreen].forEach(s => s.classList.remove("active"));
+    [startScreen, examSelectScreen, quizScreen, resultsScreen].forEach(s => s.classList.remove("active"));
     el.classList.add("active");
   }
   function formatTime(sec){
@@ -826,9 +997,10 @@
   }
 
   function renderQuestion(){
-    const item = questions[current];
+    const item = currentQuestions[current];
 
     qcurrentEl.textContent = String(current + 1);
+    qtotalEl.textContent = String(TOTAL);
     qnumBadge.textContent = String(current + 1);
     qtextEl.innerHTML = item.q.replace("____", '<span class="blank">&nbsp;</span>');
 
@@ -914,7 +1086,7 @@
       modalText.textContent = "You have " + unanswered + " unanswered question" + (unanswered === 1 ? "" : "s") + ". Submit anyway?";
     } else {
       modalTitle.textContent = "Submit your test?";
-      modalText.textContent = "All 50 questions are answered. Ready to see your score?";
+      modalText.textContent = "All " + TOTAL + " questions are answered. Ready to see your score?";
     }
     modalBack.classList.add("open");
   }
@@ -934,7 +1106,7 @@
     let correctCount = 0;
     const wrongItems = [];
 
-    questions.forEach((item, i) => {
+    currentQuestions.forEach((item, i) => {
       const given = userAnswers[i];
       if(given === item.answer){
         correctCount++;
@@ -1024,17 +1196,40 @@
     if(timerId) clearInterval(timerId);
     timerRunning = false;
     timerBox.classList.remove("timer-warn", "timer-danger");
+    buildGrid();
   }
 
   startBtn.addEventListener("click", () => {
+    showScreen(examSelectScreen);
+  });
+
+  backToStartBtn.addEventListener("click", () => {
+    showScreen(startScreen);
+  });
+
+  exam1Btn.addEventListener("click", () => {
+    currentQuestions = questions1;
+    TOTAL = currentQuestions.length;
     resetState();
     showScreen(quizScreen);
     renderQuestion();
     startTimer();
+    enableProtection();
+  });
+
+  exam2Btn.addEventListener("click", () => {
+    currentQuestions = questions2;
+    TOTAL = currentQuestions.length;
+    resetState();
+    showScreen(quizScreen);
+    renderQuestion();
+    startTimer();
+    enableProtection();
   });
 
   restartBtn.addEventListener("click", () => {
     resetState();
+    currentQuestions = [];
     showScreen(startScreen);
     window.scrollTo(0, 0);
   });
